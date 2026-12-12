@@ -1,6 +1,21 @@
 /* =====================================================
-   RESET & GENERAL STYLES
+   1. VARIABLES, RESET & BASE
 ===================================================== */
+
+:root {
+    --bg: #fff7fb;
+    --bg-soft: #fff3f9;
+    --ink: #48172f;
+    --text: #4a2638;
+    --muted: #6d4a5b;
+    --pink: #d94f91;
+    --pink-dark: #a32962;
+    --pink-light: #f5b5d1;
+    --white: #ffffff;
+    --nav-height: 72px;
+    --shadow: 0 10px 25px rgba(92, 20, 54, 0.2);
+    --shadow-hover: 0 15px 30px rgba(92, 20, 54, 0.28);
+}
 
 * {
     margin: 0;
@@ -10,13 +25,25 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: var(--nav-height);
 }
 
 body {
     font-family: "Segoe UI", "Poppins", Arial, sans-serif;
-    color: #4a2638;
-    background: #fff7fb;
+    color: var(--text);
+    background: var(--bg);
     line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--pink);
+    outline-offset: 3px;
 }
 
 .row {
@@ -25,139 +52,71 @@ body {
     margin: 0 auto;
 }
 
+/* Shared section headings */
+.about h2,
+.work h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(38px, 5vw, 60px);
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 40px;
+}
+
 
 /* =====================================================
-   NAVIGATION
+   2. NAVIGATION
 ===================================================== */
-
-.header {
-    min-height: 100vh;
-    position: relative;
-
-    background:
-        radial-gradient(
-            circle at 85% 20%,
-            rgba(255, 255, 255, 0.75),
-            transparent 25%
-        ),
-        linear-gradient(
-            135deg,
-            #fff0f7 0%,
-            #ffd6e8 45%,
-            #efa0c7 100%
-        );
-
-    overflow: hidden;
-
-    scroll-margin-top: 80px;
-}
-
-
-/* Navigation bar */
-
-.header .row:first-child {
-    width: 100%;
-    max-width: none;
-}
-
 
 .nav {
     position: fixed;
-
     top: 0;
     left: 0;
-
     width: 100%;
-
     z-index: 1000;
-
     padding: 20px 7%;
-
     background: rgba(255, 255, 255, 0.93);
-
     backdrop-filter: blur(12px);
-
-    box-shadow:
-        0 4px 20px rgba(109, 31, 67, 0.08);
+    box-shadow: 0 4px 20px rgba(109, 31, 67, 0.08);
 }
 
-
-/* =====================================================
-   NAVIGATION LIST
-   THIS REMOVES THE BULLETS
-===================================================== */
-
 .nav__items {
-    list-style: none !important;
-
+    list-style: none;
     display: flex;
-
-    flex-direction: row;
-
     justify-content: flex-end;
-
     align-items: center;
-
     gap: 42px;
-
-    margin: 0;
-    padding: 0;
 }
 
 .nav__item {
-    list-style: none !important;
-
-    margin: 0;
-    padding: 0;
+    list-style: none;
 }
-
-
-/* Navigation links */
 
 .nav__link {
-    display: inline-block;
-
     position: relative;
-
-    text-decoration: none;
-
-    color: #6d2146;
-
-    font-size: 17px;
-
-    font-weight: 600;
-
+    display: inline-block;
     padding: 5px 0;
-
-    transition: all 0.3s ease;
+    text-decoration: none;
+    color: #6d2146;
+    font-size: 17px;
+    font-weight: 600;
+    transition: color 0.3s ease;
 }
-
-
-/* Pink underline */
 
 .nav__link::after {
     content: "";
-
     position: absolute;
-
     left: 0;
     bottom: -6px;
-
     width: 0;
     height: 3px;
-
-    background: #d94f91;
-
+    background: var(--pink);
     border-radius: 10px;
-
     transition: width 0.3s ease;
 }
-
 
 .nav__link:hover {
     color: #d13f82;
 }
-
 
 .nav__link:hover::after {
     width: 100%;
@@ -165,481 +124,298 @@ body {
 
 
 /* =====================================================
-   HOME CONTENT
+   3. HOME (HEADER)
 ===================================================== */
 
-.header__text-box {
-    min-height: 100vh;
-
-    display: flex;
-
-    align-items: center;
-
-    padding-top: 80px;
-
+.header {
     position: relative;
-
-    z-index: 5;
+    min-height: 100vh;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.75), transparent 25%),
+        linear-gradient(135deg, #fff0f7 0%, #ffd6e8 45%, #efa0c7 100%);
 }
 
+/* Decorative circles */
+.header::before,
+.header::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.header::before {
+    width: 430px;
+    height: 430px;
+    right: -130px;
+    top: 180px;
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.header::after {
+    width: 250px;
+    height: 250px;
+    left: -100px;
+    bottom: 60px;
+    background: rgba(201, 49, 120, 0.12);
+}
+
+.header__text-box {
+    position: relative;
+    z-index: 5;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: var(--nav-height);
+}
 
 .header__text {
     max-width: 760px;
 }
 
-
-/* Small introduction */
-
 .header__text::before {
     content: "WELCOME TO MY PORTFOLIO";
-
     display: block;
-
-    color: #d13f82;
-
-    font-size: 14px;
-
-    font-weight: 700;
-
-    letter-spacing: 3px;
-
     margin-bottom: 20px;
+    color: #d13f82;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 3px;
 }
 
-
-/* Main heading */
-
 .heading-primary {
-    margin: 0 0 20px;
-
+    margin-bottom: 20px;
     line-height: 1.08;
 }
 
-
 .heading-primary span {
     font-family: Georgia, "Times New Roman", serif;
-
-    font-size: clamp(48px, 7vw, 78px);
-
+    font-size: clamp(40px, 7vw, 78px);
     font-weight: 700;
-
-    color: #48172f;
+    color: var(--ink);
 }
-
-
-/* Student text */
 
 .header__text > p:first-of-type {
-    font-size: 23px;
-
-    font-weight: 600;
-
-    color: #a52f68;
-
     margin-bottom: 8px;
+    font-size: 23px;
+    font-weight: 600;
+    color: #a52f68;
 }
 
-
-/* Welcome text */
-
 .header__text > p:nth-of-type(2) {
-    font-size: 19px;
-
-    color: #765064;
-
     max-width: 600px;
-
     margin-bottom: 28px;
+    font-size: 19px;
+    color: #765064;
 }
 
 
 /* =====================================================
-   ABOUT ME BUTTON
+   4. BUTTON
 ===================================================== */
 
 .btn {
     display: inline-flex;
-
     align-items: center;
-
-    text-decoration: none;
-
     padding: 14px 30px;
-
     border-radius: 30px;
-
+    text-decoration: none;
     font-size: 16px;
-
     font-weight: 700;
-
     transition: all 0.3s ease;
 }
 
-
 .btn--pink {
-    background: #d94f91;
-
-    color: white;
-
-    box-shadow:
-        0 8px 22px rgba(177, 42, 105, 0.25);
+    background: var(--pink);
+    color: var(--white);
+    box-shadow: 0 8px 22px rgba(177, 42, 105, 0.25);
 }
-
 
 .btn--pink:hover {
     background: #8f2858;
-
     transform: translateY(-4px);
-
-    box-shadow:
-        0 13px 28px rgba(109, 31, 67, 0.28);
+    box-shadow: 0 13px 28px rgba(109, 31, 67, 0.28);
 }
 
 
 /* =====================================================
-   HOME DECORATIONS
-===================================================== */
-
-.header::before {
-    content: "";
-
-    position: absolute;
-
-    width: 430px;
-    height: 430px;
-
-    border-radius: 50%;
-
-    background: rgba(255, 255, 255, 0.35);
-
-    right: -130px;
-    top: 180px;
-}
-
-
-.header::after {
-    content: "";
-
-    position: absolute;
-
-    width: 250px;
-    height: 250px;
-
-    border-radius: 50%;
-
-    background: rgba(201, 49, 120, 0.12);
-
-    left: -100px;
-    bottom: 60px;
-}
-
-
-/* =====================================================
-   ABOUT SECTION
+   5. ABOUT
 ===================================================== */
 
 .about {
-    min-height: 100vh;
-
-    padding: 120px 0 100px;
-
-    background: #fff3f9;
-
-    scroll-margin-top: 80px;
+    padding: 110px 0 90px;
+    background: var(--bg-soft);
 }
-
-
-.about h2,
-.work h2 {
-    font-family: Georgia, "Times New Roman", serif;
-
-    font-size: clamp(42px, 5vw, 60px);
-
-    line-height: 1.1;
-
-    color: #48172f;
-
-    margin-bottom: 50px;
-}
-
-
-/* About content */
 
 .about__content {
     display: grid;
-
     grid-template-columns: 1fr 380px;
-
     align-items: center;
-
     gap: 80px;
 }
-
-
-/* =====================================================
-   ABOUT TEXT
-===================================================== */
 
 .about__text {
     max-width: 700px;
 }
 
-
 .about__text h3 {
+    margin: 20px 0 18px;
     font-family: Georgia, "Times New Roman", serif;
-
     font-size: 30px;
-
-    color: #a32962;
-
-    margin-bottom: 18px;
-
-    margin-top: 20px;
+    color: var(--pink-dark);
 }
-
 
 .about__text h3:first-child {
     margin-top: 0;
 }
 
-
 .about__text p {
-    font-size: 18px;
-
-    color: #6d4a5b;
-
     margin-bottom: 20px;
+    font-size: 18px;
+    color: var(--muted);
 }
 
-
-/* =====================================================
-   SKILLS
-===================================================== */
-
-.work__list {
-    list-style: none !important;
-
-    display: flex;
-
-    flex-wrap: wrap;
-
-    gap: 12px;
-
-    margin: 0;
-    padding: 0;
-}
-
-
-.work__list li {
-    list-style: none !important;
-
-    background: white;
-
-    color: #922653;
-
-    border: 1px solid #f3bfd8;
-
-    padding: 10px 20px;
-
-    border-radius: 30px;
-
-    font-size: 15px;
-
-    font-weight: 600;
-
-    box-shadow:
-        0 5px 15px rgba(109, 31, 67, 0.07);
-
-    transition: all 0.3s ease;
-}
-
-
-.work__list li:hover {
-    background: #d94f91;
-
-    color: white;
-
-    border-color: #d94f91;
-
-    transform: translateY(-4px);
-}
-
-
-/* =====================================================
-   PROFILE PHOTO
-===================================================== */
-
+/* Profile photo */
 .about__photo-container {
     position: relative;
-
     width: 100%;
-
     max-width: 380px;
-
     margin: 0 auto;
 }
 
-
 .about__photo-container::before {
     content: "";
-
     position: absolute;
-
-    width: 100%;
-    height: 100%;
-
-    background: #f5b5d1;
-
+    inset: 20px -20px -20px 20px;
+    background: var(--pink-light);
     border-radius: 30px;
-
-    top: 20px;
-    left: 20px;
-
     z-index: 0;
 }
 
-
 .about__photo {
     position: relative;
-
     z-index: 2;
-
-    display: block;
-
     width: 100%;
-
     height: 480px;
-
     object-fit: cover;
-
+    border: 8px solid var(--white);
     border-radius: 30px;
-
-    border: 8px solid white;
-
-    box-shadow:
-        0 18px 40px rgba(109, 31, 67, 0.16);
-
-    transition: all 0.4s ease;
+    box-shadow: 0 18px 40px rgba(109, 31, 67, 0.16);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
 }
-
 
 .about__photo:hover {
     transform: translateY(-8px);
-
-    box-shadow:
-        0 25px 50px rgba(109, 31, 67, 0.23);
+    box-shadow: 0 25px 50px rgba(109, 31, 67, 0.23);
 }
 
 
 /* =====================================================
-   PROJECTS SECTION
+   6. SCHOOL WORKS (PROJECTS)
 ===================================================== */
 
 .work {
-    min-height: 100vh;
-
-    padding: 120px 0 100px;
-
-    background:
-        linear-gradient(
-            135deg,
-            #a32962 0%,
-            #d94f91 50%,
-            #e987b7 100%
-        );
-
-    scroll-margin-top: 80px;
+    padding: 110px 0 90px;
+    background: linear-gradient(135deg, #a32962 0%, #d94f91 50%, #e987b7 100%);
 }
-
 
 .work h2 {
-    color: white;
+    color: var(--white);
 }
 
-
-/* Project section placeholder */
-
-.work .row {
-    min-height: 70vh;
-
+/* Two columns on desktop: Quiz 1 | Quiz 2, Quiz 3, Long Quiz */
+.school-works-container {
     display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 40px;
+}
 
-    flex-direction: column;
+.school-work {
+    flex: 1 1 260px;
+    max-width: 300px;
+}
 
-    justify-content: center;
+.quiz-right-column {
+    flex: 2 1 380px;
+    max-width: 600px;
+}
+
+/* Titles (supports both class spellings) */
+.school-work__label,
+.school-work_label {
+    margin-bottom: 16px;
+    font-size: 1.8rem;
+    color: var(--white);
+}
+
+/* Space between stacked works */
+.midterms-label,
+.quiz3-label,
+.long-quiz-label {
+    margin-top: 40px;
+}
+
+/* All images fill their column, so they never overflow */
+.school-work__image,
+.midterms-image,
+.quiz2-image,
+.quiz3-image,
+.long-quiz-image {
+    width: 100%;
+    height: auto;
+    margin-bottom: 15px;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.school-work__image:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
 }
 
 
 /* =====================================================
-   FOOTER
+   7. FOOTER
 ===================================================== */
 
 .footer {
-    background: #48172f;
-
-    color: #fce5ef;
-
-    text-align: center;
-
     padding: 28px 20px;
-
+    background: var(--ink);
+    color: #fce5ef;
+    text-align: center;
     font-size: 15px;
 }
 
 
-.footer p {
-    margin: 0;
-}
-
-
 /* =====================================================
-   TABLET
+   8. TABLET (max 900px)
 ===================================================== */
 
 @media (max-width: 900px) {
-
-    .row {
-        width: 88%;
-    }
-
-
     .nav {
         padding: 18px 6%;
     }
-
 
     .nav__items {
         gap: 28px;
     }
 
-
     .nav__link {
         font-size: 15px;
     }
 
-
-    .header__text-box {
-        padding-top: 90px;
-    }
-
-
-    .heading-primary span {
-        font-size: 55px;
-    }
-
-
     .about__content {
         grid-template-columns: 1fr 300px;
-
         gap: 45px;
     }
-
 
     .about__photo {
         height: 410px;
     }
 
-
     .about__text p {
         font-size: 17px;
     }
@@ -647,266 +423,143 @@ body {
 
 
 /* =====================================================
-   MOBILE
+   9. MOBILE (max 650px)
 ===================================================== */
 
 @media (max-width: 650px) {
+    :root {
+        --nav-height: 60px;
+    }
 
     .row {
         width: 88%;
     }
 
-
     /* Navigation */
-
     .nav {
         padding: 15px 20px;
     }
 
-
     .nav__items {
         justify-content: center;
-
-        gap: 18px;
+        gap: 22px;
     }
-
 
     .nav__link {
-        font-size: 13px;
+        font-size: 14px;
     }
-
 
     /* Home */
-
     .header__text-box {
-        text-align: center;
-
         justify-content: center;
-
-        padding-top: 100px;
+        text-align: center;
     }
-
 
     .header__text {
         display: flex;
-
         flex-direction: column;
-
         align-items: center;
     }
 
-
     .header__text::before {
         font-size: 11px;
-
         letter-spacing: 2px;
     }
-
-
-    .heading-primary span {
-        font-size: 43px;
-    }
-
 
     .header__text > p:first-of-type {
         font-size: 19px;
     }
 
-
     .header__text > p:nth-of-type(2) {
         font-size: 16px;
     }
 
-
-    /* About */
-
-    .about {
-        padding: 110px 0 70px;
+    /* About: photo first, then text */
+    .about,
+    .work {
+        padding: 90px 0 60px;
     }
-
 
     .about h2,
     .work h2 {
-        font-size: 42px;
-
-        margin-bottom: 35px;
+        margin-bottom: 30px;
     }
-
 
     .about__content {
         grid-template-columns: 1fr;
-
-        gap: 55px;
+        gap: 50px;
     }
 
-
-    .about__text {
-        max-width: 100%;
+    .about__photo-container {
+        order: -1;
+        width: 260px;
     }
 
+    .about__photo {
+        height: 350px;
+    }
 
     .about__text h3 {
         font-size: 26px;
     }
 
-
     .about__text p {
         font-size: 16px;
     }
 
-
-    /* Photo */
-
-    .about__photo-container {
-        width: 280px;
+    /* School works: single column */
+    .school-works-container {
+        flex-direction: column;
+        gap: 40px;
     }
 
-
-    .about__photo {
-        height: 370px;
+    .school-work,
+    .quiz-right-column {
+        flex: none;
+        width: 100%;
+        max-width: 100%;
     }
 
-
-    /* Projects */
-
-    .work {
-        padding: 110px 0 70px;
-    }
-
-
-    .work .row {
-        min-height: 70vh;
+    .school-work__label,
+    .school-work_label {
+        font-size: 1.4rem;
     }
 }
 
 
 /* =====================================================
-   SMALL PHONES
+   10. SMALL PHONES (max 430px)
 ===================================================== */
 
 @media (max-width: 430px) {
-
     .nav__items {
-        gap: 13px;
+        gap: 16px;
     }
-
 
     .nav__link {
-        font-size: 11px;
+        font-size: 13px;
     }
-
-
-    .heading-primary span {
-        font-size: 37px;
-    }
-
-
-    .header__text > p:first-of-type {
-        font-size: 17px;
-    }
-
-
-    .header__text > p:nth-of-type(2) {
-        font-size: 15px;
-    }
-
-
-    .about h2,
-    .work h2 {
-        font-size: 38px;
-    }
-
 
     .about__photo-container {
-        width: 250px;
+        width: 230px;
     }
-
 
     .about__photo {
-        height: 340px;
+        height: 310px;
     }
 }
 
+
 /* =====================================================
-   SCHOOL WORK IMAGE
+   11. ACCESSIBILITY
 ===================================================== */
 
-.school-works-container {
-    display: flex;
-    flex-direction: row;
-    align-items: flex-start;
-    gap: 40px;
-}
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
 
-/* LEFT COLUMN - QUIZ 1 */
-.school-work {
-    width: 300px;
-    flex: 0 0 300px;
-}
-
-/* RIGHT COLUMN - QUIZ 2 + QUIZ 3 */
-.quiz-right-column {
-    width: 600px;
-    flex: 0 0 600px;
-}
-
-/* All school work images */
-.school-work__image {
-    display: block;
-    height: auto;
-    margin-bottom: 15px;
-    border-radius: 15px;
-
-    box-shadow:
-        0 10px 25px rgba(92, 20, 54, 0.20);
-
-    transition: all 0.3s ease;
-}
-
-/* Quiz 1 images */
-.school-work:not(.quiz-right-column) .school-work__image {
-    width: 300px;
-}
-
-/* Midterms Exam */
-.midterms-label {
-    margin-top: 40px;
-}
-
-.midterms-image {
-    width: 300px;
-    max-width: 100%;
-    height: auto;
-}
-
-/* Quiz 2, Quiz 3, and Long Quiz - SAME SIZE */
-.quiz2-image,
-.quiz3-image,
-.long-quiz-image {
-    width: 600px;
-    max-width: 100%;
-    height: auto;
-}
-
-/* Quiz 3 */
-.quiz3-label {
-    margin-top: 40px;
-}
-
-/* Long Quiz */
-.long-quiz-label {
-    margin-top: 40px;
-}
-/* Hover */
-.school-work__image:hover {
-    transform: translateY(-5px);
-
-    box-shadow:
-        0 15px 30px rgba(92, 20, 54, 0.28);
-}
-
-/* Quiz titles */
-.school-work_label {
-    font-size: 1.8rem;
-    margin-bottom: 1rem;
+    * {
+        transition: none !important;
+    }
 }
