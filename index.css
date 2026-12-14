@@ -916,7 +916,7 @@ body {
 ===================================================== */
 
 .projects__heading {
-    color: white;
+    color: black;
     font-size: 28px;
     margin-bottom: 20px;
 }
@@ -931,7 +931,7 @@ body {
 }
 
 .project__title {
-    color: white;
+    color: black;
     font-size: 22px;
     margin-bottom: 15px;
 }
