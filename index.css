@@ -946,20 +946,104 @@ body {
     font-weight: 700;
     transition: all 0.3s ease;
 }
-/* PROJECT EVALUATION */
+/* =====================================================
+   PROJECT EVALUATION
+===================================================== */
 
 .evaluation-gallery {
     margin-top: 35px;
 }
 
 .evaluation-title {
-    color: #48172f;
+    color: white;
     font-size: 26px;
-    text-align: center;
-    margin-bottom: 25px;
+    margin-bottom: 20px;
 }
 
-/* IMAGE GRID */
+/* ONE PREVIEW IMAGE */
+
+.evaluation-preview {
+    width: 300px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(72, 23, 47, 0.20);
+}
+
+.evaluation-preview img {
+    display: block;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: 0.3s ease;
+}
+
+.evaluation-preview a {
+    display: block;
+    position: relative;
+}
+
+.view-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(72, 23, 47, 0.65);
+    color: white;
+    font-weight: 600;
+    opacity: 0;
+    transition: 0.3s ease;
+}
+
+.evaluation-preview a:hover .view-overlay {
+    opacity: 1;
+}
+
+.evaluation-preview a:hover img {
+    transform: scale(1.05);
+}
+
+/* GALLERY MODAL */
+
+.evaluation-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(30, 10, 22, 0.93);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    overflow-y: auto;
+}
+
+.evaluation-modal:target {
+    display: flex;
+}
+
+.evaluation-modal-content {
+    background: #fff3f9;
+    padding: 30px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.evaluation-modal-content h3 {
+    color: #48172f;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.evaluation-modal-content p {
+    text-align: center;
+    color: #765064;
+    margin-bottom: 20px;
+}
+
+/* FOUR CLICKABLE IMAGES */
 
 .evaluation-images {
     display: grid;
@@ -970,11 +1054,10 @@ body {
 .evaluation-images a {
     display: block;
     background: white;
-    padding: 10px;
-    border-radius: 15px;
-    box-shadow: 0 10px 25px rgba(72, 23, 47, 0.15);
-    cursor: zoom-in;
+    padding: 8px;
+    border-radius: 12px;
     overflow: hidden;
+    cursor: zoom-in;
 }
 
 .evaluation-images img {
@@ -982,16 +1065,38 @@ body {
     width: 100%;
     height: 280px;
     object-fit: contain;
-    transition: transform 0.3s ease;
+    transition: 0.3s ease;
 }
 
 .evaluation-images a:hover img {
     transform: scale(1.04);
 }
 
-/* MOBILE */
+/* CLOSE BUTTON */
+
+.close-modal {
+    position: fixed;
+    top: 15px;
+    right: 30px;
+    color: white;
+    font-size: 40px;
+    text-decoration: none;
+    z-index: 2001;
+}
+
+.close-modal:hover {
+    color: #f5b5d1;
+}
+
+/* MOBILE RESPONSIVE */
 
 @media (max-width: 650px) {
+
+    .evaluation-preview {
+        width: 100%;
+        max-width: 300px;
+    }
+
     .evaluation-images {
         grid-template-columns: 1fr;
     }
@@ -999,9 +1104,9 @@ body {
     .evaluation-images img {
         height: 230px;
     }
-}
-.project__link:hover {
-    background: #48172f;
-    color: white;
-    transform: translateY(-4px);
+
+    .evaluation-modal-content {
+        width: 100%;
+        padding: 20px;
+    }
 }
