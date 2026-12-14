@@ -970,17 +970,17 @@ body {
     box-shadow: 0 10px 25px rgba(72, 23, 47, 0.20);
 }
 
+.evaluation-preview a {
+    display: block;
+    position: relative;
+}
+
 .evaluation-preview img {
     display: block;
     width: 100%;
     height: 200px;
     object-fit: cover;
     transition: 0.3s ease;
-}
-
-.evaluation-preview a {
-    display: block;
-    position: relative;
 }
 
 .view-overlay {
@@ -1038,12 +1038,12 @@ body {
 }
 
 .evaluation-modal-content p {
-    text-align: center;
     color: #765064;
+    text-align: center;
     margin-bottom: 20px;
 }
 
-/* FOUR CLICKABLE IMAGES */
+/* FOUR CLICKABLE PICTURES */
 
 .evaluation-images {
     display: grid;
